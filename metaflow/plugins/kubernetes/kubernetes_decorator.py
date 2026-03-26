@@ -120,6 +120,9 @@ class KubernetesDecorator(StepDecorator):
         Shared memory size (in MiB) required for this step
     port: int, optional
         Port number to specify in the Kubernetes job object
+    executable : str, optional, default None
+        Executable to run inside the container. If not specified, the Python
+        interpreter used to launch the flow is used.
     compute_pool : str, optional, default None
         Compute pool to be used for for this step.
         If not specified, any accessible compute pool within the perimeter is used.
