@@ -96,3 +96,14 @@ def test_kubernetes_parse_keyvalue_list(items, requires_both, expected):
 def test_kubernetes_parse_keyvalue_list(items, requires_both):
     with pytest.raises(KubernetesException):
         parse_kube_keyvalue_list(items, requires_both)
+
+
+def test_kubernetes_decorator_defaults():
+    """Test that Kubernetes decorator uses correct default values for CPU, memory, disk."""
+    from metaflow.plugins.kubernetes.kubernetes_decorator import KubernetesDecorator
+
+    deco = KubernetesDecorator()
+    deco.init()
+    assert deco.attributes["cpu"] == "1"
+    assert deco.attributes["memory"] == "4096"
+    assert deco.attributes["disk"] == "10240"
